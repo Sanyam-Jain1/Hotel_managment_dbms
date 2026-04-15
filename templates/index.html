@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Simple Flask Project</p>
+        <h1>Hotel Management System</h1>
+        <p class="lead">
+            Customers can register, log in and book rooms.
+            Staff can log in, add rooms and view customers.
+        </p>
+        <div class="actions">
+            <a class="btn primary" href="{{ url_for('register') }}">Register</a>
+            <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+</section>
+
+<section class="grid">
+    {% for room in rooms %}
+    <article class="card">
+        <h3>Room {{ room["room_number"] }}</h3>
+        <p>{{ room["room_type"] or "Room" }}</p>
+        <p>Capacity: {{ room["capacity"] }}</p>
+        <p>Price: Rs. {{ room["price_per_night"] }}</p>
+        <span class="badge {{ room['status'] }}">{{ room["status"] }}</span>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

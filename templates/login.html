@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-card">
+    <h2>Login</h2>
+    <form method="post">
+        <select name="user_type">
+            <option value="customer">Customer</option>
+            <option value="staff">Staff</option>
+        </select>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit" class="btn primary">Login</button>
+    </form>
+
+    <div class="note">
+        <strong>Default staff login:</strong> admin@hotel.com / admin123
+    </div>
+</section>
+{% endblock %}

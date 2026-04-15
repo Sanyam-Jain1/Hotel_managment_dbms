@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-title">
+    <div>
+        <h2>{{ "Staff Dashboard" if is_staff else "My Bookings" }}</h2>
+        <p>Welcome, {{ session.get("user_name") }}.</p>
+    </div>
+</section>
+
+{% if is_staff %}
+<section class="table-card">
+    <h3>Customers</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for customer in customers %}
+            <tr>
+                <td>{{ customer["customer_id"] }}</td>
+                <td>{{ customer["name"] }}</td>
+                <td>{{ customer["email"] }}</td>
+                <td>{{ customer["phone"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endif %}
+
+<section class="table-card">
+    <h3>{{ "All Bookings" if is_staff else "Your Bookings" }}</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                {% if is_staff %}
+                <th>Customer</th>
+                {% endif %}
+                <th>Room</th>
+                <th>Check in</th>
+                <th>Check out</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking["booking_id"] }}</td>
+                {% if is_staff %}
+                <td>{{ booking["customer_name"] }}</td>
+                {% endif %}
+                <td>{{ booking["room_number"] }}</td>
+                <td>{{ booking["check_in"] }}</td>
+                <td>{{ booking["check_out"] }}</td>
+                <td>{{ booking["booking_status"] }}</td>
+                <td>Rs. {{ booking["total_amount"] }}</td>
+                <td>
+                    {% if booking["booking_status"] == "confirmed" %}
+                    <form method="post" action="{{ url_for('cancel_booking', booking_id=booking['booking_id']) }}">
+                        <button type="submit" class="btn small">Cancel</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

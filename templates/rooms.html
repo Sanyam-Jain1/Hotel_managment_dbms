@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-title">
+    <div>
+        <h2>Rooms</h2>
+        <p>Available rooms can be booked by logged-in customers.</p>
+    </div>
+</section>
+
+{% if session.get('user_type') == 'staff' %}
+<section class="form-card">
+    <h3>Add Room</h3>
+    <form method="post">
+        <input type="text" name="room_number" placeholder="Room number" required>
+        <input type="text" name="room_type" placeholder="Room type">
+        <input type="number" name="price_per_night" placeholder="Price per night" required>
+        <input type="number" name="capacity" placeholder="Capacity" required>
+        <select name="status">
+            <option value="available">available</option>
+            <option value="occupied">occupied</option>
+            <option value="maintenance">maintenance</option>
+        </select>
+        <button type="submit" class="btn primary">Add room</button>
+    </form>
+</section>
+{% endif %}
+
+<section class="grid">
+    {% for room in rooms %}
+    <article class="card">
+        <h3>Room {{ room["room_number"] }}</h3>
+        <p>{{ room["room_type"] or "Room" }}</p>
+        <p>Capacity: {{ room["capacity"] }}</p>
+        <p>Price: Rs. {{ room["price_per_night"] }}</p>
+        <span class="badge {{ room['status'] }}">{{ room["status"] }}</span>
+
+        {% if session.get('user_type') == 'customer' and room['status'] == 'available' %}
+        <form method="post" action="{{ url_for('bookings') }}" class="booking-form">
+            <input type="hidden" name="room_id" value="{{ room['room_id'] }}">
+            <label>Check in</label>
+            <input type="date" name="check_in" required>
+            <label>Check out</label>
+            <input type="date" name="check_out" required>
+            <button type="submit" class="btn secondary">Book room</button>
+        </form>
+        {% endif %}
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}
